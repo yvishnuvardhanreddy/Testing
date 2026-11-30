@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
 from typing import Optional, List
 import uuid
+from datetime import datetime
 import uvicorn
 
 # Initialize FastAPI app
@@ -33,7 +34,8 @@ class Item(BaseModel):
         v = v.strip()
         if not v:
             raise ValueError('Name cannot be empty or whitespace')
-        return v
+        # Capitalize the first letter of each word in the name
+        return ' '.join(word.capitalize() for word in v.split())
 
 
 class ItemCreate(BaseModel):
@@ -161,6 +163,43 @@ async def read_items_min_price(min_price: float):
         raise HTTPException(status_code=400, detail="Minimum price must be non-negative")
     items = [{"id": item_id, **item} for item_id, item in fake_db.items() if item["price"] >= min_price]
     return items
+
+
+# Health check endpoint
+@app.get("/health", tags=["utility"])
+async def health_check():
+    """Health check endpoint for monitoring and deployment."""
+    return {
+        "status": "healthy",
+        "message": "API is running correctly",
+        "items_count": len(fake_db),
+        "version": "1.0.0"
+    }
+
+
+@app.get("/date", tags=["utility"])
+async def get_current_date():
+    """Get the current date and time."""
+    now = datetime.now()
+    return {
+        "date": now.isoformat(),
+        "formatted": now.strftime("%B %d, %Y"),
+        "day_of_week": now.strftime("%A"),
+        "timestamp": now.timestamp()
+    }
+
+
+@app.get("/time", tags=["utility"])
+async def get_current_time():
+    """Get the current live time."""
+    now = datetime.now()
+    return {
+        "time": now.strftime("%H:%M:%S"),
+        "formatted": now.strftime("%I:%M:%S %p"),
+        "24h_format": now.strftime("%H:%M"),
+        "seconds": now.second,
+        "microseconds": now.microsecond
+    }
 
 
 if __name__ == "__main__":
