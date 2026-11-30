@@ -189,5 +189,18 @@ async def get_current_date():
     }
 
 
+@app.get("/time", tags=["utility"])
+async def get_current_time():
+    """Get the current live time."""
+    now = datetime.now()
+    return {
+        "time": now.strftime("%H:%M:%S"),
+        "formatted": now.strftime("%I:%M:%S %p"),
+        "24h_format": now.strftime("%H:%M"),
+        "seconds": now.second,
+        "microseconds": now.microsecond
+    }
+
+
 if __name__ == "__main__":
     uvicorn.run(app, host="localhost",port=8000)
