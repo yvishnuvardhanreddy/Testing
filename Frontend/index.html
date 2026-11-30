@@ -3,413 +3,703 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FastAPI Frontend Demo - Enhanced</title>
+    <title>FastAPI Frontend Demo - Modern UI</title>
     <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --background: #1e293b;
+            --card: #334155;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --success: #10b981;
+            --error: #ef4444;
+            --border: #475569;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
-        
+
         body { 
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif; 
-            max-width: 900px; 
-            margin: 0 auto; 
-            padding: 2rem; 
-            background: #f5f7fa;
-            color: #333;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
             line-height: 1.6;
         }
-        
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
         h1 { 
             text-align: center; 
-            color: #2c3e50; 
-            margin-bottom: 2rem;
+            color: var(--text);
+            margin-bottom: 2.5rem;
             font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
         }
-        
-        .section { 
-            background: white;
-            padding: 1.5rem; 
-            margin-bottom: 1.5rem; 
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+
+        .subtitle {
+            text-align: center;
+            color: var(--muted);
+            margin-bottom: 3rem;
+            font-size: 1rem;
         }
-        
-        h2 { 
-            color: #3498db; 
-            margin-bottom: 1rem;
-            font-size: 1.3rem;
+
+        /* Section styling */
+        .section {
+            background: var(--card);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-        
+
+        .section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .section h2 { 
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section h2::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        /* Form groups */
         .form-group {
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
         }
-        
-        input {
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--muted);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .form-group input {
             width: 100%;
-            padding: 0.75rem;
-            border: 2px solid #e0e0e0;
-            border-radius: 6px;
+            padding: 0.875rem 1rem;
+            background: var(--background);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
             font-size: 1rem;
-            transition: border-color 0.3s;
+            transition: all 0.3s ease;
         }
-        
-        input:focus {
+
+        .form-group input::placeholder {
+            color: var(--muted);
+        }
+
+        .form-group input:focus {
             outline: none;
-            border-color: #3498db;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
         }
-        
-        button {
-            background: #3498db;
-            color: white;
-            padding: 0.75rem 1.5rem;
-            font-size: 1rem;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: background 0.3s, transform 0.1s;
+
+        .form-group input[type="number"] {
+            -moz-appearance: textfield;
         }
-        
-        button:hover {
-            background: #2980b9;
-        }
-        
-        button:active {
-            transform: scale(0.98);
-        }
-        
-        #response { 
-            white-space: pre-wrap; 
-            background: #2c3e50; 
-            color: #ecf0f1; 
-            padding: 1rem; 
-            border-radius: 6px; 
-            margin-top: 1rem;
-            font-family: 'Courier New', monospace;
-            font-size: 0.9rem;
-            max-height: 300px;
-            overflow-y: auto;
+
+        .form-group input[type="number"]::-moz-spin-button {
             display: none;
         }
-        
+
+        .form-group input[type="number"]::webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: 0.875rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 0.5rem;
+        }
+
+        .btn:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #a78bfa;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-danger {
+            background: var(--error);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #f87171;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #34d399;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Response message */
+        #response { 
+            padding: 1rem 1.25rem;
+            margin-top: 1rem;
+            border-radius: 10px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         #response.show {
             display: block;
         }
-        
-        .error {
-            background: #e74c3c !important;
+
+        .response-error {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.4);
         }
-        
-        .success {
-            background: #27ae60 !important;
+
+        .response-success {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.4);
         }
-        
+
+        /* Items list */
         .items-list {
-            margin-top: 1rem;
+            margin-top: 1.5rem;
             display: grid;
-            gap: 0.5rem;
+            gap: 1rem;
         }
-        
+
         .item-card {
-            background: #f8f9fa;
-            padding: 0.75rem;
-            border-radius: 6px;
-            border-left: 4px solid #3498db;
+            background: var(--background);
+            padding: 1.25rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
         }
-        
+
+        .item-card:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .item-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .item-meta {
+            color: var(--muted);
+            font-size: 0.875rem;
+            margin-bottom: 0.75rem;
+        }
+
         .item-id {
-            font-family: 'Courier New', monospace;
-            font-size: 0.8rem;
-            color: #7f8c8d;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.75rem;
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+            display: inline-block;
+            margin-top: 0.5rem;
         }
-        
+
+        /* Status badge */
         .status-badge {
             display: inline-block;
             padding: 0.25rem 0.5rem;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            font-weight: bold;
-            margin-bottom: 0.5rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05rem;
         }
-        
+
         .status-success {
-            background: #d4edda;
-            color: #155724;
+            background: rgba(16, 185, 129, 0.2);
+            color: #34d399;
         }
-        
+
         .status-error {
-            background: #f8d7da;
-            color: #721c24;
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+        }
+
+        /* Loading spinner */
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading .spinner {
+            display: block;
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            color: var(--muted);
+            padding: 2rem;
+            font-style: italic;
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
 <body>
-    <h1>🚀 FastAPI ↔ Frontend Communication (Enhanced)</h1>
+    <div class="container">
+        <h1>🚀 FastAPI ↔ Frontend Communication</h1>
+        <p class="subtitle">Modern UI • CRUD Operations with Fetch API</p>
 
-    <!-- 1. GET all items -->
-    <div class="section">
-        <h2>📋 GET /items/ (Fetch all items)</h2>
-        <button onclick="fetchItems()">Fetch Items</button>
-        <div id="response-get-all"></div>
-    </div>
+        <!-- 1. GET all items -->
+        <div class="section">
+            <h2>📋 GET /items/ (Fetch all items)</h2>
+            <button id="fetchBtn" class="btn btn-primary">Fetch Items</button>
+            <div id="response-get-all" class="response-success show" style="display: none;"></div>
+        </div>
 
-    <!-- 2. GET single item by ID -->
-    <div class="section">
-        <h2>🔍 GET /items/{id} (Fetch single item)</h2>
-        <input type="text" id="item-id" placeholder="Enter Item ID (leave empty to fetch first item)" />
-        <button onclick="fetchSingleItem()">Fetch Item</button>
-        <div id="response-get-one"></div>
-    </div>
+        <!-- 2. GET single item by ID -->
+        <div class="section">
+            <h2>🔍 GET /items/{id} (Fetch single item)</h2>
+            <div class="form-group">
+                <input type="text" id="item-id" placeholder="Enter Item ID (leave empty to fetch first item)" />
+            </div>
+            <button id="fetchSingleBtn" class="btn btn-secondary">Fetch Item</button>
+            <div id="response-get-one" class="response-success show" style="display: none;"></div>
+        </div>
 
-    <!-- 3. POST create new item -->
-    <div class="section">
-        <h2>➕ POST /items/ (Create new item)</h2>
-        <div class="form-group">
-            <input type="text" id="new-name" placeholder="Item Name (required)" required />
+        <!-- 3. POST create new item -->
+        <div class="section">
+            <h2>➕ POST /items/ (Create new item)</h2>
+            <div class="form-group">
+                <input type="text" id="new-name" placeholder="Item Name (required)" required />
+            </div>
+            <div class="form-group">
+                <input type="number" id="new-price" placeholder="Price (required, must be > 0)" step="0.01" min="0.01" required />
+            </div>
+            <div class="form-group">
+                <input type="text" id="new-desc" placeholder="Description (optional)" />
+            </div>
+            <button id="createBtn" class="btn btn-primary">Create Item</button>
+            <div id="response-post" class="response-success show" style="display: none;"></div>
         </div>
-        <div class="form-group">
-            <input type="number" id="new-price" placeholder="Price (required, must be > 0)" step="0.01" min="0.01" required />
-        </div>
-        <div class="form-group">
-            <input type="text" id="new-desc" placeholder="Description (optional)" />
-        </div>
-        <button onclick="createItem()">Create Item</button>
-        <div id="response-post"></div>
-    </div>
 
-    <!-- 4. PUT update item -->
-    <div class="section">
-        <h2>✏️ PUT /items/{id} (Update item)</h2>
-        <div class="form-group">
-            <input type="text" id="update-id" placeholder="Item ID (required)" />
+        <!-- 4. PUT update item -->
+        <div class="section">
+            <h2>✏️ PUT /items/{id} (Update item)</h2>
+            <div class="form-group">
+                <input type="text" id="update-id" placeholder="Item ID (required)" />
+            </div>
+            <div class="form-group">
+                <input type="text" id="update-name" placeholder="New Name (leave empty to keep current)" />
+            </div>
+            <div class="form-group">
+                <input type="number" id="update-price" placeholder="New Price (leave empty to keep current)" step="0.01" />
+            </div>
+            <button id="updateBtn" class="btn btn-secondary">Update Item</button>
+            <div id="response-put" class="response-success show" style="display: none;"></div>
         </div>
-        <div class="form-group">
-            <input type="text" id="update-name" placeholder="New Name (leave empty to keep current)" />
-        </div>
-        <div class="form-group">
-            <input type="number" id="update-price" placeholder="New Price (leave empty to keep current)" step="0.01" />
-        </div>
-        <button onclick="updateItem()">Update Item</button>
-        <div id="response-put"></div>
-    </div>
 
-    <!-- 5. DELETE item -->
-    <div class="section">
-        <h2>🗑️ DELETE /items/{id} (Delete item)</h2>
-        <input type="text" id="delete-id" placeholder="Item ID to delete" />
-        <button onclick="deleteItem()" style="background: #e74c3c;">Delete Item</button>
-        <div id="response-delete"></div>
+        <!-- 5. DELETE item -->
+        <div class="section">
+            <h2>🗑️ DELETE /items/{id} (Delete item)</h2>
+            <div class="form-group">
+                <input type="text" id="delete-id" placeholder="Item ID to delete" />
+            </div>
+            <button id="deleteBtn" class="btn btn-danger">Delete Item</button>
+            <div id="response-delete" class="response-success show" style="display: none;"></div>
+        </div>
     </div>
 
     <script>
         const baseURL = "http://127.0.0.1:8000";
 
-        // Helper function to show responses
-        function showResponse(elementId, data, isError = false) {
+        // --- Helper functions ---
+
+        function showResponse(elementId, message, isError = false, isLoading = false) {
             const element = document.getElementById(elementId);
-            element.innerHTML = JSON.stringify(data, null, 2);
-            element.className = isError ? 'error show' : 'success show';
+            if (isLoading) {
+                element.innerHTML = `<div class="spinner"></div> Loading...`;
+                element.className = 'response-success show';
+                return;
+            }
+            element.innerHTML = message;
+            element.className = isError ? 'response-error show' : 'response-success show';
         }
 
-        // Helper function to clear response
         function clearResponse(elementId) {
             const element = document.getElementById(elementId);
             element.className = '';
         }
 
         // --- GET all items ---
+
         async function fetchItems() {
+            const btn = document.getElementById("fetchBtn");
+            btn.disabled = true;
+            showResponse("response-get-all", "", false, true);
+
             try {
-                clearResponse("response-get-all");
                 const res = await fetch(`${baseURL}/items/`);
                 const data = await res.json();
-                
+
                 if (!res.ok) {
-                    showResponse("response-get-all", data, true);
+                    showResponse("response-get-all", JSON.stringify(data, null, 2), true, false);
                     return;
                 }
-                
-                // Display as list of cards
-                let html = '<div class="items-list">';
+
                 if (data.length === 0) {
-                    html += '<div class="item-card">No items found</div>';
-                } else {
-                    data.forEach(item => {
-                        html += `
-                            <div class="item-card">
-                                <strong>${item.name}</strong> - $${item.price.toFixed(2)}
-                                ${item.description ? `<br><small>${item.description}</small>` : ''}
-                                <div class="item-id">ID: ${item.id}</div>
-                            </div>`;
-                    });
+                    showResponse("response-get-all", '<div class="empty-state">No items found</div>', false, false);
+                    return;
                 }
-                html += '</div>';
-                
+
+                let html = '';
+                data.forEach(item => {
+                    html += `
+                        <div class="item-card">
+                            <div class="item-name">${escapeHtml(item.name)}</div>
+                            <div class="item-meta">
+                                💲 $${item.price.toFixed(2)}${item.description ? ` • ${escapeHtml(item.description)}` : ''}
+                            </div>
+                            <div class="item-id">ID: ${item.id}</div>
+                        </div>`;
+                });
+
                 document.getElementById("response-get-all").innerHTML = html;
-                document.getElementById("response-get-all").classList.add('success', 'show');
+                showResponse("response-get-all", "Successfully fetched " + data.length + " item(s)", false, false);
             } catch (err) {
-                showResponse("response-get-all", { error: "Network Error", detail: err.message }, true);
+                showResponse("response-get-all", { error: "Network Error", detail: err.message }, true, false);
+            } finally {
+                btn.disabled = false;
             }
         }
 
         // --- GET single item ---
+
         async function fetchSingleItem() {
-            let id = document.getElementById("item-id").value.trim();
-            
+            const btn = document.getElementById("fetchSingleBtn");
+            btn.disabled = true;
+            const idInput = document.getElementById("item-id");
+            const id = idInput.value.trim();
+
+            showResponse("response-get-one", "", false, true);
+
+            let idToUse = id;
+
             // If no ID provided, try to get the first item from the list
             if (!id) {
                 try {
                     const res = await fetch(`${baseURL}/items/`);
                     const data = await res.json();
                     if (data && data.length > 0) {
-                        id = data[0].id;
-                        document.getElementById("item-id").value = id;
+                        idToUse = data[0].id;
+                        idInput.value = idToUse;
                     } else {
-                        showResponse("response-get-one", { error: "No items available" }, true);
+                        showResponse("response-get-one", { error: "No items available" }, true, false);
+                        btn.disabled = false;
                         return;
                     }
                 } catch (err) {
-                    showResponse("response-get-one", { error: "Network Error", detail: err.message }, true);
+                    showResponse("response-get-one", { error: "Network Error", detail: err.message }, true, false);
+                    btn.disabled = false;
                     return;
                 }
             }
-            
+
             try {
-                clearResponse("response-get-one");
-                const res = await fetch(`${baseURL}/items/${id}`);
+                const res = await fetch(`${baseURL}/items/${idToUse}`);
                 const data = await res.json();
-                
+
                 if (!res.ok) {
-                    showResponse("response-get-one", data, true);
+                    showResponse("response-get-one", data, true, false);
                     return;
                 }
-                
-                showResponse("response-get-one", data);
+
+                if (typeof data === 'object' && !Array.isArray(data)) {
+                    // Single item response
+                    const html = `
+                        <div class="item-card">
+                            <div class="item-name">${escapeHtml(data.name)}</div>
+                            <div class="item-meta">
+                                💲 $${data.price.toFixed(2)}${data.description ? ` • ${escapeHtml(data.description)}` : ''}
+                            </div>
+                            <div class="item-id">ID: ${data.id}</div>
+                        </div>`;
+                    showResponse("response-get-one", html, false, false);
+                } else {
+                    showResponse("response-get-one", JSON.stringify(data, null, 2), false, false);
+                }
             } catch (err) {
-                showResponse("response-get-one", { error: "Network Error", detail: err.message }, true);
+                showResponse("response-get-one", { error: "Network Error", detail: err.message }, true, false);
+            } finally {
+                btn.disabled = false;
             }
         }
 
         // --- POST create item ---
+
         async function createItem() {
             const name = document.getElementById("new-name").value.trim();
             const priceInput = document.getElementById("new-price").value;
             const desc = document.getElementById("new-desc").value.trim() || null;
-            
+
             // Validation
             if (!name) {
-                showResponse("response-post", { error: "Validation Error", detail: "Name is required" }, true);
+                showResponse("response-post", { error: "Validation Error", detail: "Name is required" }, true, false);
                 return;
             }
-            
+
             const price = parseFloat(priceInput);
             if (isNaN(price) || price <= 0) {
-                showResponse("response-post", { error: "Validation Error", detail: "Price must be a positive number" }, true);
+                showResponse("response-post", { error: "Validation Error", detail: "Price must be a positive number" }, true, false);
                 return;
             }
-            
+
+            const btn = document.getElementById("createBtn");
+            btn.disabled = true;
+            showResponse("response-post", "", false, true);
+
             try {
-                clearResponse("response-post");
                 const res = await fetch(`${baseURL}/items/`, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ name, price, description: desc })
                 });
                 const data = await res.json();
-                
+
                 if (!res.ok) {
-                    showResponse("response-post", data, true);
+                    showResponse("response-post", data, true, false);
                     return;
                 }
-                
-                showResponse("response-post", data);
-                // Clear form and refresh list after creation
+
+                // Success state
+                showResponse("response-post", `
+                    <div style="color: var(--success); font-weight: 500;">
+                        ✅ Item created successfully!<br>
+                        ID: ${data.id}<br>
+                        Name: ${escapeHtml(data.name)}
+                    </div>
+                `, false, false);
+
+                // Clear form and refresh list
                 document.getElementById("new-name").value = "";
                 document.getElementById("new-price").value = "";
                 document.getElementById("new-desc").value = "";
                 fetchItems();
             } catch (err) {
-                showResponse("response-post", { error: "Network Error", detail: err.message }, true);
+                showResponse("response-post", { error: "Network Error", detail: err.message }, true, false);
+            } finally {
+                btn.disabled = false;
             }
         }
 
         // --- PUT update item ---
+
         async function updateItem() {
             const id = document.getElementById("update-id").value.trim();
             const name = document.getElementById("update-name").value.trim() || null;
             const priceInput = document.getElementById("update-price").value;
             const price = priceInput ? parseFloat(priceInput) : null;
-            
+
             // Validation
             if (!id) {
-                showResponse("response-put", { error: "Validation Error", detail: "Item ID is required" }, true);
+                showResponse("response-put", { error: "Validation Error", detail: "Item ID is required" }, true, false);
                 return;
             }
-            
+
             if (!name && price === null) {
-                showResponse("response-put", { error: "Validation Error", detail: "At least one field (name or price) must be provided" }, true);
+                showResponse("response-put", { error: "Validation Error", detail: "At least one field (name or price) must be provided" }, true, false);
                 return;
             }
-            
+
             if (price !== null && (isNaN(price) || price <= 0)) {
-                showResponse("response-put", { error: "Validation Error", detail: "Price must be a positive number" }, true);
+                showResponse("response-put", { error: "Validation Error", detail: "Price must be a positive number" }, true, false);
                 return;
             }
-            
+
+            const btn = document.getElementById("updateBtn");
+            btn.disabled = true;
+            showResponse("response-put", "", false, true);
+
             try {
-                clearResponse("response-put");
                 const updateData = {};
                 if (name !== null) updateData.name = name;
                 if (price !== null) updateData.price = price;
-                if (document.getElementById("update-name").value.trim()) {
-                    updateData.name = name;
-                }
-                
+
                 const res = await fetch(`${baseURL}/items/${id}`, {
                     method: "PUT",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(updateData)
                 });
                 const data = await res.json();
-                
+
                 if (!res.ok) {
-                    showResponse("response-put", data, true);
+                    showResponse("response-put", data, true, false);
                     return;
                 }
-                
-                showResponse("response-put", data);
+
+                showResponse("response-put", `
+                    <div style="color: var(--primary); font-weight: 500;">
+                        ✅ Item updated successfully!<br>
+                        ID: ${data.id}<br>
+                        Name: ${escapeHtml(data.name)}<br>
+                        Price: $${data.price.toFixed(2)}
+                    </div>
+                `, false, false);
             } catch (err) {
-                showResponse("response-put", { error: "Network Error", detail: err.message }, true);
+                showResponse("response-put", { error: "Network Error", detail: err.message }, true, false);
+            } finally {
+                btn.disabled = false;
             }
         }
 
         // --- DELETE item ---
+
         async function deleteItem() {
             const id = document.getElementById("delete-id").value.trim();
-            
+
             if (!id) {
-                showResponse("response-delete", { error: "Validation Error", detail: "Item ID is required" }, true);
+                showResponse("response-delete", { error: "Validation Error", detail: "Item ID is required" }, true, false);
                 return;
             }
-            
+
+            const btn = document.getElementById("deleteBtn");
+            btn.disabled = true;
+            showResponse("response-delete", "", false, true);
+
             try {
-                clearResponse("response-delete");
                 const res = await fetch(`${baseURL}/items/${id}`, { method: "DELETE" });
                 const data = await res.json();
-                
+
                 if (!res.ok) {
-                    showResponse("response-delete", data, true);
+                    showResponse("response-delete", data, true, false);
                     return;
                 }
-                
-                showResponse("response-delete", data);
+
+                showResponse("response-delete", `
+                    <div style="color: var(--success); font-weight: 500;">
+                        ✅ Item deleted successfully!<br>
+                        ID: ${id}
+                    </div>
+                `, false, false);
+
                 // Refresh list after deletion
                 fetchItems();
             } catch (err) {
-                showResponse("response-delete", { error: "Network Error", detail: err.message }, true);
+                showResponse("response-delete", { error: "Network Error", detail: err.message }, true, false);
+            } finally {
+                btn.disabled = false;
             }
         }
+
+        // --- Utility: escape HTML ---
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // --- Initial load ---
+
+        // Fetch items on page load for better UX
+        document.addEventListener('DOMContentLoaded', () => {
+            // We don't auto-fetch to avoid network delay on initial render
+            // Users can click "Fetch Items" when ready
+        });
     </script>
 </body>
 </html>
