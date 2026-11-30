@@ -142,16 +142,25 @@ async def delete_item(item_id: str):
         "id": item_id
     }
 
-@app.delete_2("/items/{item_id}", response_model=SuccessResponse)
+@app.delete("/items/{item_id}", response_model=SuccessResponse)
 async def delete_item_2(item_id: str):
-    """Delete an item by its unique ID."""
+    """Delete an item by its unique ID (alternate endpoint)."""
     existing_item = validate_item_id(item_id)
     del fake_db[item_id]
     return {
         "message": "Item deleted successfully",
         "id": item_id
     }
-    
+
+
+# New endpoint: Get items above a minimum price
+@app.get("/items/min-price/{min_price}", response_model=List[ItemResponse])
+async def read_items_min_price(min_price: float):
+    """Get items with price >= min_price."""
+    if min_price < 0:
+        raise HTTPException(status_code=400, detail="Minimum price must be non-negative")
+    items = [{"id": item_id, **item} for item_id, item in fake_db.items() if item["price"] >= min_price]
+    return items
 
 
 if __name__ == "__main__":
